@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records | MediCare Hospital</title>
+    <link rel="stylesheet" href="css/patient.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            <div>
+                <h2>MediCare</h2>
+                <span>Hospital Management</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="patients.html" class="nav-link">
+                <span>♙</span> All Patients
+            </a>
+
+            <a href="add-patient.html" class="nav-link">
+                <span>＋</span> Add Patient
+            </a>
+
+            <a href="patient-profile.html" class="nav-link">
+                <span>▣</span> Patient Profile
+            </a>
+
+            <a href="medical-records.html" class="nav-link active">
+                <span>📋</span> Medical Records
+            </a>
+
+            <a href="appointments.html" class="nav-link">
+                <span>▦</span> Appointments
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="admin-card">
+                <div class="admin-avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h3>Medical Records</h3>
+                <p>Patient Management / Medical Records</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="notification">🔔</span>
+
+                <div class="profile-info">
+                    <div class="admin-avatar">AD</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h1>Medical Records</h1>
+
+            <p>
+                View and manage patient medical history, diagnosis and treatments.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="medical-stats-grid">
+
+            <div class="medical-stat-card">
+                <div class="stat-icon blue">📋</div>
+                <div>
+                    <p>Total Records</p>
+                    <h2 id="totalRecords">0</h2>
+                </div>
+            </div>
+
+            <div class="medical-stat-card">
+                <div class="stat-icon green">♙</div>
+                <div>
+                    <p>Patients with Records</p>
+                    <h2 id="patientsWithRecords">0</h2>
+                </div>
+            </div>
+
+            <div class="medical-stat-card">
+                <div class="stat-icon purple">🩺</div>
+                <div>
+                    <p>Diagnoses Recorded</p>
+                    <h2 id="diagnosisCount">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- RECORDS SECTION -->
+        <section class="medical-record-section">
+
+            <div class="medical-record-header">
+
+                <div>
+                    <h2>Patient Medical History</h2>
+                    <p>All available medical records</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="openRecordForm"
+                >
+                    + Add Medical Record
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="medical-search">
+
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="recordSearch"
+                    placeholder="Search patient, diagnosis or doctor..."
+                    aria-label="Search medical records"
+                >
+
+            </div>
+
+
+            <!-- RECORD TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Record ID</th>
+                            <th>Patient ID</th>
+                            <th>Patient Name</th>
+                            <th>Doctor</th>
+                            <th>Diagnosis</th>
+                            <th>Visit Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="medicalRecordsTable">
+
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                No medical records available.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="recordMessage" class="form-message" role="status"></p>
+
+        </section>
+
+
+        <!-- ADD RECORD FORM -->
+        <section class="medical-form-section" id="medicalFormSection">
+
+            <div class="medical-form-heading">
+                <div>
+                    <h2>Add Medical Record</h2>
+                    <p>Enter the patient's medical information.</p>
+                </div>
+            </div>
+
+            <form id="medicalRecordForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="recordPatient">Select Patient *</label>
+
+                        <select id="recordPatient" required>
+                            <option value="">Select patient</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctorName">Doctor Name *</label>
+
+                        <input
+                            type="text"
+                            id="doctorName"
+                            placeholder="Enter doctor name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitDate">Visit Date *</label>
+
+                        <input
+                            type="date"
+                            id="visitDate"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="diagnosis">Diagnosis *</label>
+
+                        <input
+                            type="text"
+                            id="diagnosis"
+                            placeholder="Enter diagnosis"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="symptoms">Symptoms</label>
+
+                        <textarea
+                            id="symptoms"
+                            rows="3"
+                            placeholder="Describe patient symptoms"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="treatment">Treatment Details *</label>
+
+                        <textarea
+                            id="treatment"
+                            rows="4"
+                            placeholder="Enter treatment information"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="prescription">Prescription / Medicines</label>
+
+                        <textarea
+                            id="prescription"
+                            rows="3"
+                            placeholder="Enter prescription details"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="notes">Additional Notes</label>
+
+                        <textarea
+                            id="notes"
+                            rows="3"
+                            placeholder="Enter additional notes"
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        type="reset"
+                        class="secondary-button"
+                        id="clearRecordForm"
+                    >
+                        Clear Form
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Save Medical Record
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>© 2026 MediCare Hospital Management System</p>
+
+            <p>Patient Management Module</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="js/medical-records.js"></script>
+
+</body>
+</html>
