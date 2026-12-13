@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Appointments | MediCare Hospital</title>
+    <link rel="stylesheet" href="css/patient.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            <div>
+                <h2>MediCare</h2>
+                <span>Hospital Management</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="patients.html" class="nav-link">
+                <span>♙</span> All Patients
+            </a>
+
+            <a href="add-patient.html" class="nav-link">
+                <span>＋</span> Add Patient
+            </a>
+
+            <a href="patient-profile.html" class="nav-link">
+                <span>▣</span> Patient Profile
+            </a>
+
+            <a href="medical-records.html" class="nav-link">
+                <span>📋</span> Medical Records
+            </a>
+
+            <a href="appointments.html" class="nav-link active">
+                <span>▦</span> Appointments
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="admin-card">
+                <div class="admin-avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h3>Patient Appointments</h3>
+                <p>Patient Management / Appointments</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="notification">🔔</span>
+
+                <div class="profile-info">
+                    <div class="admin-avatar">AD</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h1>Patient Appointments</h1>
+
+            <p>
+                View appointment schedules and appointment information
+                associated with registered patients.
+            </p>
+
+        </section>
+
+
+        <!-- APPOINTMENT STATISTICS -->
+        <section class="appointment-stats-grid">
+
+            <div class="appointment-stat-card">
+                <div class="stat-icon blue">▦</div>
+                <div>
+                    <p>Total Appointments</p>
+                    <h2 id="appointmentTotal">0</h2>
+                </div>
+            </div>
+
+            <div class="appointment-stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Completed</p>
+                    <h2 id="appointmentCompleted">0</h2>
+                </div>
+            </div>
+
+            <div class="appointment-stat-card">
+                <div class="stat-icon orange">◷</div>
+                <div>
+                    <p>Upcoming</p>
+                    <h2 id="appointmentUpcoming">0</h2>
+                </div>
+            </div>
+
+            <div class="appointment-stat-card">
+                <div class="stat-icon purple">✕</div>
+                <div>
+                    <p>Cancelled</p>
+                    <h2 id="appointmentCancelled">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- APPOINTMENT LIST -->
+        <section class="appointment-list-section">
+
+            <div class="appointment-list-header">
+
+                <div>
+                    <h2>Appointment Records</h2>
+                    <p>Appointments linked to registered patients</p>
+                </div>
+
+                <div class="appointment-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="appointmentSearch"
+                        placeholder="Search patient, doctor or ID..."
+                        aria-label="Search appointments"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- APPOINTMENT TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Patient ID</th>
+                            <th>Patient Name</th>
+                            <th>Doctor</th>
+                            <th>Department</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientAppointmentTable">
+
+                        <tr>
+                            <td colspan="8" class="empty-message">
+                                Loading appointment records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="appointmentMessage" class="form-message" role="status"></p>
+
+        </section>
+
+
+        <!-- INFORMATION -->
+        <section class="appointment-information">
+
+            <div class="information-icon">ℹ</div>
+
+            <div>
+                <h3>Appointment Management</h3>
+
+                <p>
+                    Appointments are created and managed through the
+                    Appointment Management module. This page displays
+                    appointment information associated with patients.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>© 2026 MediCare Hospital Management System</p>
+
+            <p>Patient Management Module</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="js/appointments.js"></script>
+
+</body>
+</html>

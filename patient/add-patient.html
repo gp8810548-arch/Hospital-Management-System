@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Patient | MediCare Hospital</title>
+    <link rel="stylesheet" href="css/patient.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            <div>
+                <h2>MediCare</h2>
+                <span>Hospital Management</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="patients.html" class="nav-link">
+                <span>♙</span> All Patients
+            </a>
+
+            <a href="add-patient.html" class="nav-link active">
+                <span>＋</span> Add Patient
+            </a>
+
+            <a href="patient-profile.html" class="nav-link">
+                <span>▣</span> Patient Profile
+            </a>
+
+            <a href="medical-records.html" class="nav-link">
+                <span>📋</span> Medical Records
+            </a>
+
+            <a href="appointments.html" class="nav-link">
+                <span>▦</span> Appointments
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="admin-card">
+                <div class="admin-avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>Add New Patient</h3>
+                <p>Patient Management / Register Patient</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="notification">🔔</span>
+
+                <div class="profile-info">
+                    <div class="admin-avatar">AD</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+            <h1>Register New Patient</h1>
+            <p>Enter the patient's information to create a new patient record.</p>
+        </section>
+
+
+        <!-- PATIENT FORM -->
+        <section class="form-section">
+
+            <div class="form-heading">
+                <div>
+                    <h2>Patient Information</h2>
+                    <p>Fields marked with * are required.</p>
+                </div>
+                <span class="form-icon">♙</span>
+            </div>
+
+            <form id="patientForm">
+
+                <input type="hidden" id="patientId" name="patientId">
+
+                <!-- PERSONAL DETAILS -->
+                <div class="form-subheading">
+                    <span>01</span>
+                    Personal Details
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter patient's full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            placeholder="Enter age"
+                            min="0"
+                            max="120"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bloodGroup">Blood Group</label>
+                        <select id="bloodGroup" name="bloodGroup">
+                            <option value="">Select blood group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input
+                            type="date"
+                            id="dob"
+                            name="dob"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registration">Registration Date *</label>
+                        <input
+                            type="date"
+                            id="registration"
+                            name="registration"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT DETAILS -->
+                <div class="form-subheading">
+                    <span>02</span>
+                    Contact Details
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter email address"
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Residential Address *</label>
+                        <textarea
+                            id="address"
+                            name="address"
+                            rows="4"
+                            placeholder="Enter complete residential address"
+                            required
+                        ></textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- EMERGENCY CONTACT -->
+                <div class="form-subheading">
+                    <span>03</span>
+                    Emergency Contact
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="emergencyName">Contact Person Name</label>
+                        <input
+                            type="text"
+                            id="emergencyName"
+                            name="emergencyName"
+                            placeholder="Enter contact person's name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emergencyPhone">Emergency Phone</label>
+                        <input
+                            type="tel"
+                            id="emergencyPhone"
+                            name="emergencyPhone"
+                            placeholder="Enter emergency phone number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="relationship">Relationship</label>
+                        <select id="relationship" name="relationship">
+                            <option value="">Select relationship</option>
+                            <option value="Father">Father</option>
+                            <option value="Mother">Mother</option>
+                            <option value="Spouse">Spouse</option>
+                            <option value="Sibling">Sibling</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- FORM BUTTONS -->
+                <div class="form-actions">
+
+                    <button type="reset" class="secondary-button" id="cancelButton">
+                        Clear Form
+                    </button>
+
+                    <button type="submit" class="primary-button" id="submitButton">
+                        Register Patient
+                    </button>
+
+                </div>
+
+                <p id="formMessage" class="form-message" role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>© 2026 MediCare Hospital Management System</p>
+            <p>Patient Management Module</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/patient.js"></script>
+
+</body>
+</html>
