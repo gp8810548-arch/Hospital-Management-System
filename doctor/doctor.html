@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Management | Hospital System</title>
+    <link rel="stylesheet" href="doctor.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <span>Care<span class="brand-light">Plus</span></span>
+        </div>
+
+        <div class="clinic-card">
+            <div class="clinic-logo">✚</div>
+            <div>
+                <strong>TrustCare Clinic</strong>
+                <small>Hospital Management</small>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item">▦ <span>Dashboard</span></a>
+            <a href="#" class="menu-item">▣ <span>Applications</span></a>
+            <a href="#" class="menu-item">▤ <span>Front Desk</span></a>
+
+            <p class="menu-heading">CLINIC</p>
+
+            <a href="#" class="menu-item active">⚕ <span>Doctors</span></a>
+            <a href="patient/patient.html" class="menu-item">
+    <span>Patients</span>
+</a><a href="patient/applications/applications.html" class="menu-item">
+    <span>Applications</span>
+</a>
+            <a href="#" class="menu-item">▦ <span>Appointments</span></a>
+            <a href="#" class="menu-item">⌖ <span>Locations</span></a>
+            <a href="#" class="menu-item">✚ <span>Services</span></a>
+            <a href="#" class="menu-item">▧ <span>Specializations</span></a>
+            <a href="#" class="menu-item">▣ <span>Activities</span></a>
+            <a href="#" class="menu-item">✉ <span>Messages</span></a>
+
+            <p class="menu-heading">ADMINISTRATION</p>
+
+            <a href="#" class="menu-item">♙ <span>Staffs</span></a>
+            <a href="#" class="menu-item">▤ <span>Departments</span></a>
+            <a href="#" class="menu-item">⚙ <span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="profile-avatar">AD</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Hospital Admin</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="search-wrapper">
+                <span>⌕</span>
+                <input type="text" id="globalSearch"
+                    placeholder="Search doctors...">
+            </div>
+
+            <div class="topbar-right">
+                <button class="ai-button" type="button">
+                    ✦ AI Assistance
+                </button>
+                <button class="icon-button" type="button">▣</button>
+                <button class="icon-button" type="button">⚙</button>
+                <div class="admin-avatar">AD</div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <div class="heading-line">
+                        <h1>Doctor Grid</h1>
+                        <span class="total-badge">
+                            Total Doctors: <span id="totalDoctors">0</span>
+                        </span>
+                    </div>
+
+                    <p>Manage your hospital doctors and their profiles.</p>
+                </div>
+
+                <button class="primary-button" id="openAddDoctor"
+                    type="button">
+                    + New Doctor
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">⚕</div>
+                    <div>
+                        <p>Total Doctors</p>
+                        <h2 id="totalStat">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Available Doctors</p>
+                        <h2 id="availableStat">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <div>
+                        <p>Unavailable Doctors</p>
+                        <h2 id="unavailableStat">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">✚</div>
+                    <div>
+                        <p>Specializations</p>
+                        <h2 id="specializationStat">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- DOCTOR SECTION -->
+            <div class="doctor-section">
+
+                <div class="section-toolbar">
+
+                    <div>
+                        <h2>All Doctors</h2>
+                        <p>View and manage registered doctors.</p>
+                    </div>
+
+                    <div class="toolbar-actions">
+
+                        <select id="specializationFilter">
+                            <option value="">All Specializations</option>
+                            <option value="Cardiologist">Cardiologist</option>
+                            <option value="Dermatologist">Dermatologist</option>
+                            <option value="Neurologist">Neurologist</option>
+                            <option value="Pediatrician">Pediatrician</option>
+                            <option value="Orthopedic">Orthopedic</option>
+                            <option value="General Physician">General Physician</option>
+                        </select>
+
+                        <select id="availabilityFilter">
+                            <option value="">All Status</option>
+                            <option value="Available">Available</option>
+                            <option value="Unavailable">Unavailable</option>
+                        </select>
+
+                        <button class="view-button active-view"
+                            type="button">▦</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DOCTOR CARDS -->
+                <div class="doctor-grid" id="doctorGrid">
+
+                    <!-- JavaScript creates doctor cards here -->
+
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    <div>⚕</div>
+                    <h3>No doctors found</h3>
+                    <p>Add a doctor or change your search filters.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 CarePlus Hospital Management System.
+            All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT DOCTOR MODAL -->
+<div class="modal-overlay" id="doctorModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Doctor</h2>
+                <p>Enter the doctor's information below.</p>
+            </div>
+
+            <button class="close-button" id="closeModal"
+                type="button">×</button>
+        </div>
+
+        <form id="doctorForm">
+
+            <input type="hidden" id="doctorId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="doctorName">Doctor Name</label>
+                    <input type="text" id="doctorName"
+                        placeholder="Enter doctor name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">Specialization</label>
+                    <select id="specialization" required>
+                        <option value="">Select Specialization</option>
+                        <option>Cardiologist</option>
+                        <option>Dermatologist</option>
+                        <option>Neurologist</option>
+                        <option>Pediatrician</option>
+                        <option>Orthopedic</option>
+                        <option>General Physician</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorPhone">Phone Number</label>
+                    <input type="tel" id="doctorPhone"
+                        placeholder="Enter phone number"
+                        pattern="[0-9+ -]{7,15}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorEmail">Email Address</label>
+                    <input type="email" id="doctorEmail"
+                        placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience (Years)</label>
+                    <input type="number" id="experience"
+                        min="0" max="70"
+                        placeholder="Enter experience" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="availability">Availability</label>
+                    <select id="availability" required>
+                        <option value="">Select Availability</option>
+                        <option value="Available">Available</option>
+                        <option value="Unavailable">Unavailable</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-button"
+                    id="cancelModal">Cancel</button>
+
+                <button type="submit" class="primary-button"
+                    id="submitBtn">Add Doctor</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="doctor.js"></script>
+
+</body>
+</html>
