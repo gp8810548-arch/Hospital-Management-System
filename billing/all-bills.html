@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Bills | MediCare Hospital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MediCare</h2>
+                <p>Hospital Management</p>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link"><span>▦</span> Dashboard</a>
+            <a href="generate-bill.html" class="nav-link"><span>＋</span> Generate Bill</a>
+            <a href="all-bills.html" class="nav-link active"><span>▤</span> All Bills</a>
+            <a href="payments.html" class="nav-link"><span>₹</span> Payments</a>
+            <a href="receipt.html" class="nav-link"><span>▣</span> Bill Receipt</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <strong>Billing Department</strong><br>
+            MediCare Hospital<br>
+            Management Portal
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="page-heading">
+                <h1>All Billing Records</h1>
+                <p>View and search all generated patient invoices.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">GA</div>
+                <div class="profile-info">
+                    <strong>Administrator</strong>
+                    <small>Billing Department</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="content-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>Patient Billing Records</h2>
+                    <p>Search by Bill ID, Patient ID or Patient Name.</p>
+                </div>
+
+                <a href="generate-bill.html" class="btn btn-primary">
+                    + Generate New Bill
+                </a>
+            </div>
+
+            <input
+                type="search"
+                id="billSearch"
+                class="search-input"
+                placeholder="Search billing records..."
+                aria-label="Search billing records"
+            >
+
+            <div class="table-wrapper" style="margin-top:22px">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Patient ID</th>
+                            <th>Patient Name</th>
+                            <th>Bill Date</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="billTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                No billing records found.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/billing.js"></script>
+
+</body>
+</html>

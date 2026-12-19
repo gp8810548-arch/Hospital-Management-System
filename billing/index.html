@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Dashboard | MediCare Hospital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MediCare</h2>
+                <p>Hospital Management</p>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link active"><span>▦</span> Dashboard</a>
+            <a href="generate-bill.html" class="nav-link"><span>＋</span> Generate Bill</a>
+            <a href="all-bills.html" class="nav-link"><span>▤</span> All Bills</a>
+            <a href="payments.html" class="nav-link"><span>₹</span> Payments</a>
+            <a href="receipt.html" class="nav-link"><span>▣</span> Bill Receipt</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <strong>Billing Department</strong><br>
+            MediCare Hospital<br>
+            Management Portal
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="page-heading">
+                <h1>Billing Dashboard</h1>
+                <p>Welcome to MediCare Hospital billing management.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">GA</div>
+                <div class="profile-info">
+                    <strong>Administrator</strong>
+                    <small>Billing Department</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Total Bills</p>
+                    <div class="stat-icon blue">▤</div>
+                </div>
+                <h3 id="totalBills">0</h3>
+                <p>Total generated invoices</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Total Revenue</p>
+                    <div class="stat-icon green">₹</div>
+                </div>
+                <h3 id="totalRevenue">₹0.00</h3>
+                <p>Total billed amount</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Amount Received</p>
+                    <div class="stat-icon purple">✓</div>
+                </div>
+                <h3 id="paidAmountDashboard">₹0.00</h3>
+                <p>Payments collected</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Pending Amount</p>
+                    <div class="stat-icon orange">◷</div>
+                </div>
+                <h3 id="pendingAmount">₹0.00</h3>
+                <p>Outstanding payments</p>
+            </div>
+
+        </section>
+
+        <section class="content-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>Recent Billing Records</h2>
+                    <p>Latest five generated patient bills</p>
+                </div>
+
+                <a href="all-bills.html" class="btn btn-primary">
+                    View All Bills →
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Patient Name</th>
+                            <th>Total Amount</th>
+                            <th>Payment Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentBills">
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                No bills generated yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="content-card">
+            <div class="card-header">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Manage hospital billing activities</p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="generate-bill.html" class="btn btn-primary">
+                    ＋ Generate New Bill
+                </a>
+
+                <a href="all-bills.html" class="btn btn-secondary">
+                    View All Bills
+                </a>
+
+                <a href="payments.html" class="btn btn-secondary">
+                    Manage Payments
+                </a>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/billing.js"></script>
+</body>
+</html>

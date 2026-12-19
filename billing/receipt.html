@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Receipt | MediCare Hospital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">MediCare Hospital</div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="generate-bill.html" class="nav-link">Generate Bill</a>
+            <a href="all-bills.html" class="nav-link">All Bills</a>
+            <a href="payments.html" class="nav-link">Payments</a>
+            <a href="receipt.html" class="nav-link active">Receipt</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Payment Receipt</h2>
+            <button class="btn" onclick="window.print()">Print Receipt</button>
+        </header>
+
+        <section class="content-card">
+            <div id="receiptContent" class="receipt">
+                <h2>Receipt Details</h2>
+                <p>No receipt selected. Generate a bill first to view its receipt.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/billing.js"></script>
+
+</body>
+</html>
