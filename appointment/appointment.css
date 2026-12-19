@@ -1,0 +1,230 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+}
+
+header {
+    background: #173b65;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.form-section,
+.list-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #173b65;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 7px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-top: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #104d80;
+}
+
+#searchAppointment {
+    max-width: 350px;
+    margin-bottom: 15px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #173b65;
+    color: white;
+}
+
+.cancel-btn {
+    background: #d93636;
+    margin: 0;
+}
+
+.cancelled {
+    color: #d93636;
+    font-weight: bold;
+}
+
+.scheduled {
+    color: #16834a;
+    font-weight: bold;
+}
+
+/* ===== BLACK AND GOLD THEME ===== */
+
+body {
+    background: #111111;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #000000;
+    color: #d4af37;
+    border-bottom: 2px solid #d4af37;
+}
+
+h1, h2, h3 {
+    color: #d4af37;
+}
+
+.container,
+.form-section,
+.list-section {
+    background: #1c1c1c;
+    color: #ffffff;
+    border: 1px solid #3d3420;
+    border-radius: 12px;
+}
+
+label {
+    color: #e5c76b;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    background: #292929;
+    color: #ffffff;
+    border: 1px solid #806b2b;
+    border-radius: 7px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #aaaaaa;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border: 2px solid #d4af37;
+}
+
+button {
+    background: #d4af37;
+    color: #000000;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f0cf63;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1c1c1c;
+}
+
+th {
+    background: #000000;
+    color: #d4af37;
+    border-bottom: 2px solid #d4af37;
+}
+
+td {
+    color: #ffffff;
+    border-bottom: 1px solid #444444;
+}
+
+tr:hover {
+    background: #292929;
+}
+
+.cancel-btn {
+    background: #b52b2b;
+    color: #ffffff;
+}
+
+.cancel-btn:hover {
+    background: #e04444;
+}
+
+.scheduled {
+    color: #45d483;
+    font-weight: bold;
+}
+
+.cancelled {
+    color: #ff6262;
+    font-weight: bold;
+}
+
+/* Keep wide tables scrollable on small screens */
+table {
+    min-width: 750px;
+}

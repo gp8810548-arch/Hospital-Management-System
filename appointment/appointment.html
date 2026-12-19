@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Management | MediCare Hospital</title>
+    <link rel="stylesheet" href="appointment.css">
+</head>
+<body>
+
+    <header>
+        <h1>MediCare Hospital</h1>
+        <p>Appointment Management System</p>
+    </header>
+
+    <main class="container">
+
+        <section class="form-section">
+            <h2>Book New Appointment</h2>
+
+            <form id="appointmentForm">
+
+                <label for="patientName">Patient Name</label>
+                <input type="text" id="patientName"
+                       placeholder="Enter patient name" required>
+
+                <label for="doctorName">Doctor Name</label>
+                <input type="text" id="doctorName"
+                       placeholder="Enter doctor name" required>
+
+                <label for="appointmentDate">Appointment Date</label>
+                <input type="date" id="appointmentDate" required>
+
+                <label for="appointmentTime">Appointment Time</label>
+                <input type="time" id="appointmentTime" required>
+
+                <label for="reason">Reason for Appointment</label>
+                <textarea id="reason"
+                          placeholder="Enter reason"
+                          required></textarea>
+
+                <button type="submit">Book Appointment</button>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <h2>Appointment Records</h2>
+
+            <input type="search" id="searchAppointment"
+                   placeholder="Search appointments...">
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="appointment.js"></script>
+</body>
+</html>
