@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediCare Hospital | Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(120deg, #082f55, #0879b9);
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px #00000020;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 55px;
+            height: 55px;
+            background: white;
+            color: #0879b9;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-size: 30px;
+        }
+
+        .brand h1 {
+            font-size: 25px;
+        }
+
+        .brand p {
+            color: #c9eaff;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .admin-label {
+            padding: 11px 20px;
+            border: 1px solid #ffffff55;
+            background: #ffffff15;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            margin: 35px 6%;
+            min-height: 300px;
+            padding: 55px;
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 85% 20%,
+                #ffffff30, transparent 25%),
+                linear-gradient(115deg, #0b3158, #087db8);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            gap: 25px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h2 {
+            font-size: clamp(30px, 4vw, 45px);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #d8edff;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            background: white;
+            color: #075985;
+            padding: 13px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero-icon {
+            font-size: 125px;
+            opacity: 0.9;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            margin: 45px 6%;
+        }
+
+        .section-title {
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+            font-size: 27px;
+            color: #123b65;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #64748b;
+        }
+
+        /* MODULE CARDS */
+
+        .modules {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 23px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 17px;
+            padding: 28px 23px;
+            border: 1px solid #e4ebf4;
+            box-shadow: 0 5px 20px #17375e12;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 13px 30px #17375e20;
+        }
+
+        .card-icon {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            font-size: 34px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .patient .card-icon {
+            background: #e0f2fe;
+        }
+
+        .doctor .card-icon {
+            background: #dcfce7;
+        }
+
+        .appointment .card-icon {
+            background: #fef3c7;
+        }
+
+        .billing .card-icon {
+            background: #ede9fe;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+            color: #123b65;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            min-height: 70px;
+        }
+
+        .card a {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: #1769aa;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .card a:hover {
+            background: #0b477b;
+        }
+
+        .patient {
+            border-top: 4px solid #2196f3;
+        }
+
+        .doctor {
+            border-top: 4px solid #10b981;
+        }
+
+        .appointment {
+            border-top: 4px solid #f59e0b;
+        }
+
+        .billing {
+            border-top: 4px solid #8b5cf6;
+        }
+
+        /* INFORMATION SECTION */
+
+        .info-section {
+            margin-top: 45px;
+            padding: 30px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 5px 20px #17375e10;
+        }
+
+        .info-section h2 {
+            color: #123b65;
+            margin-bottom: 12px;
+        }
+
+        .info-section p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 60px;
+            padding: 28px;
+            background: #082f55;
+            color: #c9dcec;
+            text-align: center;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 650px) {
+
+            header {
+                padding: 20px;
+            }
+
+            .hero {
+                margin: 20px;
+                padding: 35px 25px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            main {
+                margin: 30px 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="brand">
+
+            <div class="logo">🏥</div>
+
+            <div>
+                <h1>MediCare Hospital</h1>
+                <p>Hospital Management System</p>
+            </div>
+
+        </div>
+
+        <div class="admin-label">
+            ADMINISTRATION PORTAL
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h2>
+                Welcome to MediCare Hospital
+            </h2>
+
+            <p>
+                Manage hospital operations through one
+                integrated platform. Access patient records,
+                doctor information, appointments and billing
+                services efficiently.
+            </p>
+
+            <a href="#modules" class="hero-button">
+                Explore Management Modules →
+            </a>
+
+        </div>
+
+        <div class="hero-icon">
+            🏥
+        </div>
+
+    </section>
+
+
+    <!-- MANAGEMENT MODULES -->
+
+    <main>
+
+        <div class="section-title" id="modules">
+
+            <h2>Management Modules</h2>
+
+            <p>
+                Select a department to access its management
+                features.
+            </p>
+
+        </div>
+
+
+        <div class="modules">
+
+
+            <!-- PATIENT MANAGEMENT -->
+
+            <div class="card patient">
+
+                <div class="card-icon">
+                    👥
+                </div>
+
+                <h3>Patient Management</h3>
+
+                <p>
+                    Register new patients, maintain patient
+                    records and manage patient information.
+                </p>
+
+                <a href="patient/dashboard.html">
+                    Open Patient Module →
+                </a>
+
+            </div>
+
+
+            <!-- DOCTOR MANAGEMENT -->
+
+            <div class="card doctor">
+
+                <div class="card-icon">
+                    👨‍⚕️
+                </div>
+
+                <h3>Doctor Management</h3>
+
+                <p>
+                    Manage doctor profiles, specializations
+                    and professional information.
+                </p>
+
+                <a href="doctor/doctor.html">
+                    Open Doctor Module →
+                </a>
+
+            </div>
+
+
+            <!-- APPOINTMENT MANAGEMENT -->
+
+            <div class="card appointment">
+
+                <div class="card-icon">
+                    📅
+                </div>
+
+                <h3>Appointment Management</h3>
+
+                <p>
+                    Schedule appointments and manage
+                    hospital appointment records.
+                </p>
+
+                <a href="appointment/appointment.html">
+                    Open Appointment Module →
+                </a>
+
+            </div>
+
+
+            <!-- BILLING MANAGEMENT -->
+
+            <div class="card billing">
+
+                <div class="card-icon">
+                    💳
+                </div>
+
+                <h3>Billing Management</h3>
+
+                <p>
+                    Generate hospital bills, manage
+                    payments and view billing records.
+                </p>
+
+                <a href="billing/index.html">
+                    Open Billing Module →
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="info-section">
+
+            <h2>About MediCare Hospital</h2>
+
+            <p>
+                MediCare Hospital Management System is designed
+                to simplify hospital administration by bringing
+                essential hospital management activities into
+                one organized digital platform. It provides
+                dedicated modules for patients, doctors,
+                appointments and billing.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>MediCare Hospital</h3>
+
+        <p>
+            Hospital Management System
+        </p>
+
+        <p>
+            © 2026 MediCare Hospital. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
