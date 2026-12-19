@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | MediCare Hospital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">MediCare Hospital</div>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="generate-bill.html" class="nav-link">Generate Bill</a>
+            <a href="all-bills.html" class="nav-link">All Bills</a>
+            <a href="payments.html" class="nav-link active">Payments</a>
+            <a href="receipt.html" class="nav-link">Receipt</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Payment Management</h2>
+            <a href="generate-bill.html" class="btn">Generate New Bill</a>
+        </header>
+
+        <section class="content-card">
+            <h2>Payment Records</h2>
+            <p>View payment details and outstanding balances.</p>
+
+            <input
+                type="text"
+                id="paymentSearch"
+                class="search-input"
+                placeholder="Search by bill ID or patient name..."
+            >
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Patient Name</th>
+                            <th>Total Amount</th>
+                            <th>Amount Paid</th>
+                            <th>Balance Due</th>
+                            <th>Payment Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/billing.js"></script>
+
+</body>
+</html>
