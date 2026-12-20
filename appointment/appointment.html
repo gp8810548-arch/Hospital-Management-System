@@ -9,68 +9,133 @@
 </head>
 <body>
 
-    <header>
-        <h1>MediCare Hospital</h1>
-        <p>Appointment Management System</p>
-    </header>
+<header>
+    <h1>MediCare Hospital</h1>
+    <p>Appointment Management System</p>
+</header>
 
-    <main class="container">
+<div class="container">
 
-        <section class="form-section">
-            <h2>Book New Appointment</h2>
+    <h2>Appointment Dashboard</h2>
 
-            <form id="appointmentForm">
+    <div class="dashboard">
+        <div class="stat-card">
+            <h3 id="totalCount">0</h3>
+            <p>Total Appointments</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="todayCount">0</h3>
+            <p>Today's Appointments</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="completedCount">0</h3>
+            <p>Completed</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="cancelledCount">0</h3>
+            <p>Cancelled</p>
+        </div>
+    </div>
 
-                <label for="patientName">Patient Name</label>
-                <input type="text" id="patientName"
-                       placeholder="Enter patient name" required>
+    <section class="form-section">
+        <h2 id="formTitle">Book New Appointment</h2>
 
-                <label for="doctorName">Doctor Name</label>
-                <input type="text" id="doctorName"
-                       placeholder="Enter doctor name" required>
+        <form id="appointmentForm">
 
-                <label for="appointmentDate">Appointment Date</label>
-                <input type="date" id="appointmentDate" required>
+            <label>Patient Name</label>
+            <input type="text" id="patientName"
+                   placeholder="Enter patient name" required>
 
-                <label for="appointmentTime">Appointment Time</label>
-                <input type="time" id="appointmentTime" required>
+            <label>Patient Contact Number</label>
+            <input type="tel" id="phone"
+                   placeholder="Enter 10-digit mobile number"
+                   pattern="[0-9]{10}" maxlength="10" required>
 
-                <label for="reason">Reason for Appointment</label>
-                <textarea id="reason"
-                          placeholder="Enter reason"
-                          required></textarea>
+            <label>Doctor Name</label>
+            <input type="text" id="doctorName"
+                   placeholder="Enter doctor name" required>
 
-                <button type="submit">Book Appointment</button>
-            </form>
-        </section>
+            <label>Appointment Date</label>
+            <input type="date" id="appointmentDate" required>
 
-        <section class="list-section">
-            <h2>Appointment Records</h2>
+            <label>Appointment Time</label>
+            <input type="time" id="appointmentTime" required>
 
-            <input type="search" id="searchAppointment"
-                   placeholder="Search appointments...">
+            <label>Reason for Appointment</label>
+            <textarea id="reason"
+                      placeholder="Enter reason for appointment"
+                      required></textarea>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Patient</th>
-                            <th>Doctor</th>
-                            <th>Date</th>
-                            <th>Time</th>
-                            <th>Reason</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="appointmentTable"></tbody>
-                </table>
-            </div>
-        </section>
+            <button type="submit" id="saveButton">
+                Book Appointment
+            </button>
 
-    </main>
+            <button type="button" id="resetButton"
+                    class="secondary-btn">
+                Clear Form
+            </button>
+        </form>
+    </section>
 
-    <script src="appointment.js"></script>
+    <section class="list-section">
+        <!-- Appointment Calendar -->
+<div class="calendar-section">
+
+    <div class="calendar-header">
+        <button onclick="changeMonth(-1)">❮</button>
+
+        <h2 id="calendarMonthYear"></h2>
+
+        <button onclick="changeMonth(1)">❯</button>
+    </div>
+
+    <div class="calendar-weekdays">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+    </div>
+
+    <div id="calendarDays" class="calendar-days"></div>
+
+    <h3>Appointments on Selected Date</h3>
+    <div id="calendarAppointments">
+        Select a date to view appointments.
+    </div>
+
+</div>
+        <h2>Appointment Records</h2>
+
+        <input type="search" id="searchAppointment"
+               placeholder="Search patient, doctor or appointment ID">
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Patient</th>
+                        <th>Contact</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentTable"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage">No appointments found.</p>
+    </section>
+
+</div>
+
+<script src="appointment.js"></script>
 </body>
 </html>
