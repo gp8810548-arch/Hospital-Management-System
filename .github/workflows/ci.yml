@@ -1,0 +1,30 @@
+
+name: Hospital Management System CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check repository files
+        run: |
+          echo "Checking Hospital Management System files..."
+          test -f README.md
+          test -d patient
+          test -d doctor
+          test -d appointment
+          echo "Required project folders are present."
+
+      - name: Check whitespace errors
+        run: git diff --check

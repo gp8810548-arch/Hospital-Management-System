@@ -1,0 +1,13 @@
+#!/bin/sh
+
+echo "Running pre-commit quality checks..."
+
+git diff --cached --check
+
+if [ $? -ne 0 ]; then
+    echo "Commit blocked: Fix whitespace errors."
+    exit 1
+fi
+
+echo "All pre-commit checks passed."
+exit 0
